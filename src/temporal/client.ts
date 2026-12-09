@@ -1,0 +1,65 @@
+import { getTemporalClient } from "../config/temporal.js";
+import { TEMPORAL_TASK_QUEUE } from "../config/env.js";
+import type { RegenerateHostSlotsInput } from "../utils/interface.js";
+
+// general function to start a workflow
+async function startWorkflow(
+  workflowName: string,
+  workflowId: string,
+  args: unknown[],
+) {
+  try {
+    const client = await Promise.race([
+      getTemporalClient(),
+      new Promise<never>((_, reject) =>
+        setTimeout(
+          () => reject(new Error("Temporal client connection timeout")),
+          5000,
+        ),
+      ),
+    ]);
+
+    if (!client) return;
+
+    const handle = await client.workflow.start(workflowName, {
+      taskQueue: TEMPORAL_TASK_QUEUE,
+      workflowId, 
+      args,
+    });
+
+    return handle.workflowId;
+  } catch (err) {
+    console.error(
+      `[temporal] Error starting workflow: ${workflowName} with id: ${workflowId}, error: ${err}`,
+    );
+    return null;
+  }
+}
+
+
+export async function startRegenerateHostSlotsWorkflow(
+  input: RegenerateHostSlotsInput,
+) {
+  return startWorkflow(
+    "regenerateHostSlotsWorkflow",
+    `regenerate-host-slots-${input.hostId}-${Date.now()}`,
+    [input],
+  );
+}
+
+export async function startSendBookingConfirmationEmailWorkflow(bookingId: number) {
+ 
+    return startWorkflow(
+        'sendBookingConfirmationEmailWorkflow',
+        `send-booking-confirmation-email-${bookingId}-${Date.now()}`,
+        [bookingId]
+    )
+}
+
+export async function startCreateGoogleCalendarEventWorkflow(bookingId: number) {
+    return startWorkflow(
+        'createGoogleCalendarEventWorkflow',
+        `create-google-calendar-event-${bookingId}-${Date.now()}`,
+        [bookingId]
+    );
+}
