@@ -151,24 +151,24 @@ npm run google:setup Print a Google OAuth authorization URL
 ## Project Structure
 
 src/
-app.ts Express application and route registration
-server.ts Server startup
-config/ Database, environment, SMTP, and Temporal setup
-controllers/ HTTP request handlers
-dtos/ Zod request schemas
-mailer/ Booking email templates
-middlewares/ Authentication, validation, and error handling
-repositories/ Prisma data access
-routes/ Express routers
-services/ Business logic and integrations
-temporal/ Temporal worker, workflows, and activities
-utils/ Shared errors and Google setup utilities
-prisma/
-schema.prisma Database models
-migrations/ SQL migrations
-temporal/
-dynamicConfig/ Temporal dynamic configuration
-docker-compose.yml Temporal, Temporal UI, and MailHog services
+- app.ts Express application and route registration
+- server.ts Server startup
+- config/ Database, environment, SMTP, and Temporal setup
+- controllers/ HTTP request handlers
+- dtos/ Zod request schemas
+- mailer/ Booking email templates
+- middlewares/ Authentication, validation, and error handling
+- repositories/ Prisma data access
+- routes/ Express routers
+- services/ Business logic and integrations
+- temporal/ Temporal worker, workflows, and activities
+- utils/ Shared errors and Google setup utilities
+- prisma/
+- schema.prisma Database models
+- migrations/ SQL migrations
+- temporal/
+- dynamicConfig/ Temporal dynamic configuration
+- docker-compose.yml Temporal, Temporal UI, and MailHog services
 
 
 ## Load Testing (k6)
